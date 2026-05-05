@@ -1,0 +1,29 @@
+.weather-card {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 10px 14px;
+  color: white;
+  z-index: 10;
+  min-width: 100px;
+  text-align: center;
+}
+.weather-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+.weather-emoji { font-size: 24px; }
+.weather-temp { font-size: 22px; font-weight: 600; }
+.weather-detail {
+  margin-top: 4px;
+  font-size: 11px;
+  opacity: 0.8;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}

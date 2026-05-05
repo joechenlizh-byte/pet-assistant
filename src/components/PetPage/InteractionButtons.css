@@ -1,0 +1,38 @@
+.interaction-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 30px;
+}
+.ibtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.08);
+  color: #ddd;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+  position: relative;
+}
+.ibtn:active { transform: scale(0.93); }
+.ibtn--active {
+  background: rgba(233, 69, 96, 0.3);
+  border-color: #e94560;
+}
+.ibtn-emoji { font-size: 24px; }
+.ibtn-label { font-size: 12px; }
+.ibtn-particle {
+  position: absolute;
+  top: -10px;
+  animation: floatUp 0.6s ease-out forwards;
+  font-size: 16px;
+  pointer-events: none;
+}
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(0.5); }
+  100% { opacity: 0; transform: translateY(-40px) scale(1.2); }
+}
