@@ -2,144 +2,156 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 30px 0 10px;
+  padding: 40px 0 16px;
 }
 .pet-name {
-  font-size: 16px;
-  color: #fff;
-  margin-bottom: 8px;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  font-size: 17px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
 }
 
-.pet-body { position: relative; width: 140px; height: 140px; }
+.pet-body { position: relative; width: 150px; height: 150px; }
 
 .pet-blob {
   width: 120px; height: 100px;
-  background: #ff6b9d;
-  border-radius: 60px 60px 50px 50px;
+  background: var(--accent);
+  border-radius: 60% 60% 50% 50%;
   position: absolute;
-  bottom: 10px; left: 10px;
-  transition: background 0.5s, border-radius 0.5s;
+  bottom: 10px; left: 15px;
+  transition: background 0.6s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 32px rgba(255,107,138,0.2);
 }
 .pet-shadow {
-  width: 100px; height: 15px;
-  background: rgba(0,0,0,0.2);
+  width: 90px; height: 10px;
+  background: rgba(0,0,0,0.3);
   border-radius: 50%;
   position: absolute;
-  bottom: 0; left: 20px;
+  bottom: 2px; left: 30px;
+  filter: blur(4px);
 }
 
-.pet-eyes { position: absolute; top: 28px; left: 22px; right: 22px; display: flex; justify-content: space-between; }
+.pet-eyes {
+  position: absolute;
+  top: 30px; left: 22px; right: 22px;
+  display: flex;
+  justify-content: space-between;
+}
 .eye {
-  width: 18px; height: 22px;
+  width: 18px; height: 20px;
   background: white;
   border-radius: 50%;
   position: relative;
 }
 .pupil {
-  width: 8px; height: 8px;
-  background: #333;
+  width: 9px; height: 9px;
+  background: #1C1C1E;
   border-radius: 50%;
   position: absolute;
-  top: 7px; left: 5px;
-  transition: transform 0.3s;
+  top: 6px; left: 5px;
+  transition: transform 0.3s ease;
 }
 
 .pet-mouth {
   position: absolute;
-  top: 55px; left: 50%;
+  top: 56px; left: 50%;
   transform: translateX(-50%);
-  width: 20px; height: 8px;
-  border-bottom: 3px solid #333;
-  border-radius: 0 0 10px 10px;
-  transition: all 0.3s;
+  width: 22px; height: 7px;
+  border-bottom: 2.5px solid #1C1C1E;
+  border-radius: 0 0 11px 11px;
+  transition: all 0.3s ease;
 }
 
 .pet-cheek {
   position: absolute;
-  top: 48px;
-  width: 14px; height: 10px;
-  background: rgba(255,150,150,0.5);
+  top: 50px;
+  width: 12px; height: 8px;
+  background: rgba(255,255,255,0.25);
   border-radius: 50%;
 }
-.cheek-left  { left: 14px; }
-.cheek-right { right: 14px; }
+.cheek-left  { left: 12px; }
+.cheek-right { right: 12px; }
 
-/* Happy - bounce */
+/* Happy */
 .pet--happy .pet-blob {
-  animation: bounce 1.2s ease-in-out infinite;
+  animation: bounce 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 @keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-12px); }
-  50% { transform: translateY(0); }
-  70% { transform: translateY(-5px); }
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-14px) scale(1.03); }
+  50% { transform: translateY(0) scale(0.98); }
+  70% { transform: translateY(-5px) scale(1.01); }
 }
 
-/* Sad - droop */
+/* Sad */
 .pet--sad .pet-blob {
-  background: #8899aa;
-  border-radius: 50px 50px 55px 55px;
-  animation: droop 3s ease-in-out infinite;
+  background: #8E8E93;
+  border-radius: 50% 50% 55% 55%;
+  animation: droop 4s ease-in-out infinite;
+  box-shadow: 0 8px 32px rgba(142,142,147,0.15);
 }
 .pet--sad .pet-mouth {
   border-bottom: none;
-  border-top: 3px solid #333;
-  border-radius: 10px 10px 0 0;
+  border-top: 2.5px solid #1C1C1E;
+  border-radius: 11px 11px 0 0;
   top: 57px;
 }
 @keyframes droop {
   0%, 100% { transform: translateY(0) scaleY(1); }
-  50% { transform: translateY(2px) scaleY(0.95); }
+  50% { transform: translateY(3px) scaleY(0.94); }
 }
 
-/* Hungry - mouth open */
+/* Hungry */
 .pet--hungry .pet-blob {
-  background: #ffaa5e;
-  animation: hungryShake 1.5s ease-in-out infinite;
+  background: var(--orange);
+  animation: hungryShake 1.8s ease-in-out infinite;
+  box-shadow: 0 8px 32px rgba(255,159,10,0.2);
 }
 .pet--hungry .pet-mouth {
-  width: 22px; height: 16px;
-  background: #333;
+  width: 24px; height: 18px;
+  background: #1C1C1E;
   border-radius: 50%;
   border-bottom: none;
   top: 52px;
 }
 @keyframes hungryShake {
   0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-3px); }
-  75% { transform: translateX(3px); }
+  20% { transform: translateX(-3px); }
+  70% { transform: translateX(3px); }
 }
 
-/* Sleepy - eyes closed */
+/* Sleepy */
 .pet--sleepy .pet-blob {
-  background: #c9b1ff;
-  animation: breathe 3s ease-in-out infinite;
+  background: #BF5AF2;
+  animation: breathe 3.5s ease-in-out infinite;
+  box-shadow: 0 8px 32px rgba(191,90,242,0.15);
 }
-.pet--sleepy .eye { height: 4px; border-radius: 2px; overflow: hidden; }
+.pet--sleepy .eye { height: 3px; border-radius: 2px; overflow: hidden; }
 .pet--sleepy .pupil { display: none; }
 .pet--sleepy .pet-mouth {
-  width: 14px; height: 6px;
+  width: 12px; height: 6px;
   border-radius: 50%;
-  background: #333;
+  background: #1C1C1E;
   border-bottom: none;
-  top: 55px;
+  top: 56px;
 }
 @keyframes breathe {
   0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(1.05); }
+  50% { transform: scaleY(1.04); }
 }
 
-/* Sick - green tint + shake */
+/* Sick */
 .pet--sick .pet-blob {
-  background: #8bc34a;
-  animation: sickShake 0.3s ease-in-out infinite;
+  background: #30D158;
+  animation: sickShake 0.4s ease-in-out infinite;
+  box-shadow: 0 8px 32px rgba(48,209,88,0.15);
 }
-.pet--sick .eye { height: 14px; }
-.pet--sick .pet-cheek { background: rgba(100,180,100,0.6); }
+.pet--sick .eye { height: 13px; }
+.pet--sick .pet-cheek { background: rgba(255,255,255,0.2); }
 @keyframes sickShake {
   0%, 100% { transform: translate(0, 0); }
-  25% { transform: translate(-1px, 1px); }
-  50% { transform: translate(1px, -1px); }
+  25% { transform: translate(-1.5px, 1px); }
+  50% { transform: translate(1.5px, -1px); }
   75% { transform: translate(-1px, -1px); }
 }

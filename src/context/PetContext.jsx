@@ -5,7 +5,7 @@ const PetContext = createContext(null);
 
 const DECAY_RATES = {
   hunger: { interval: 10 * 60 * 1000, amount: 2 },
-  mood:   { interval: 15 * 60 * 1000, amount: 1 },
+  mood:   { interval: 10 * 60 * 1000, amount: 1 },
   energy: { interval: 20 * 60 * 1000, amount: 1 },
 };
 
@@ -57,9 +57,17 @@ export function PetProvider({ children }) {
     setPet(prev => {
       const next = {
         ...prev,
-        energy: Math.min(100, prev.energy + 25),
+        energy: Math.max(0, prev.energy - 10),
         hunger: Math.max(0, prev.hunger - 10),
       };
+      savePetState(next);
+      return next;
+    });
+  }, []);
+
+  const rest = useCallback(() => {
+    setPet(prev => {
+      const next = { ...prev, energy: Math.min(100, prev.energy + 30) };
       savePetState(next);
       return next;
     });
@@ -92,7 +100,7 @@ export function PetProvider({ children }) {
   }, [pet]);
 
   return (
-    <PetContext.Provider value={{ pet, feed, pet_, play, rename, addMood, getPetState }}>
+    <PetContext.Provider value={{ pet, feed, pet_, play, rest, rename, addMood, getPetState }}>
       {children}
     </PetContext.Provider>
   );

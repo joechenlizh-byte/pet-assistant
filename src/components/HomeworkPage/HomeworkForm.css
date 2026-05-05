@@ -1,0 +1,68 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+}
+.hw-form {
+  background: var(--surface);
+  border-radius: 22px 22px 0 0;
+  padding: 28px 24px 36px;
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.hw-form h3 {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+.hw-form input {
+  padding: 14px 16px;
+  border: none;
+  border-radius: 12px;
+  background: var(--elevated);
+  color: var(--text);
+  font-size: 16px;
+  outline: none;
+}
+.hw-form input::placeholder { color: var(--text-tertiary); }
+.hw-form label {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: -12px;
+  margin-top: -4px;
+}
+.hw-form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+.hw-form-buttons button {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.hw-form-buttons button[type="button"] {
+  background: var(--elevated);
+  color: var(--text);
+}
+.hw-form-buttons button[type="submit"] {
+  background: var(--accent);
+  color: white;
+}
+.hw-form-buttons button[type="submit"]:disabled { opacity: 0.35; }

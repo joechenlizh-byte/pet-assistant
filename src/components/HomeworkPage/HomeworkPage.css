@@ -1,0 +1,43 @@
+.homework-page {
+  padding: 20px 16px;
+  padding-bottom: 80px;
+  min-height: 100%;
+}
+.hw-header { margin-bottom: 16px; }
+.hw-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+.empty-state {
+  text-align: center;
+  color: var(--text-tertiary);
+  padding: 80px 20px;
+  font-size: 15px;
+}
+.add-btn {
+  position: fixed;
+  bottom: 90px;
+  right: 50%;
+  transform: translateX(175px);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  font-size: 28px;
+  font-weight: 300;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255,107,138,0.35);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s ease;
+}
+.add-btn:active {
+  transform: translateX(175px) scale(0.92);
+  box-shadow: 0 2px 10px rgba(255,107,138,0.25);
+}

@@ -6,6 +6,7 @@ const ACTIONS = [
   { key: 'feed', label: '喂食', emoji: '🍖', handler: 'feed' },
   { key: 'pet', label: '抚摸', emoji: '🤚', handler: 'pet_' },
   { key: 'play', label: '玩耍', emoji: '🎾', handler: 'play' },
+  { key: 'rest', label: '休息', emoji: '😴', handler: 'rest' },
 ];
 
 function InteractionButtons() {

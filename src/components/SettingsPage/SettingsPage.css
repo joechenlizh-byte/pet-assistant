@@ -1,0 +1,64 @@
+.settings-page {
+  padding: 24px 20px;
+}
+.settings-page h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 28px;
+  letter-spacing: -0.5px;
+}
+.setting-group {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.setting-group label {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.setting-hint {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  margin-top: -8px;
+}
+.setting-row { display: flex; gap: 10px; }
+.setting-row input {
+  flex: 1;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--elevated);
+  color: var(--text);
+  font-size: 16px;
+  outline: none;
+}
+.setting-row button {
+  padding: 12px 20px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.location-btn {
+  padding: 12px 20px;
+  background: var(--elevated);
+  color: var(--text);
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.location-status {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}

@@ -1,33 +1,35 @@
 .pet-stats {
-  padding: 10px 30px;
+  padding: 8px 36px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .stat-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
-.stat-label { font-size: 18px; width: 28px; text-align: center; }
+.stat-label { font-size: 16px; width: 24px; text-align: center; }
 .stat-bar-bg {
   flex: 1;
-  height: 10px;
-  background: rgba(255,255,255,0.15);
-  border-radius: 5px;
+  height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 3px;
   overflow: hidden;
 }
 .stat-bar-fill {
   height: 100%;
-  border-radius: 5px;
-  transition: width 0.5s;
+  border-radius: 3px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.stat-bar--hunger { background: #ff9800; }
-.stat-bar--mood   { background: #e91e63; }
-.stat-bar--energy { background: #4caf50; }
+.stat-bar--hunger { background: var(--orange); }
+.stat-bar--mood   { background: var(--accent); }
+.stat-bar--energy { background: var(--success); }
 .stat-value {
-  width: 28px;
+  width: 24px;
   text-align: right;
-  font-size: 13px;
-  color: #ccc;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
 }
